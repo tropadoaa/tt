@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Negociações Online - Atendimento Especializado</title>
+    <style>
+        :root {
+            --primary: #0056b3;
+            --secondary: #1a2a3a;
+            --success: #25d366;
+            --text-dark: #2d3436;
+            --text-light: #636e72;
+            --white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: #fdfdfd;
+        }
+
+        /* Banner Superior Refinado */
+        .banner-topo {
+            height: 70vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://double-amethyst-ezgacfens4.edgeone.app/um.jpg') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .banner-topo h1 {
+            color: white;
+            font-size: clamp(1.8rem, 5vw, 3.2rem);
+            padding: 30px;
+            max-width: 1000px;
+            font-weight: 800;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            backdrop-filter: blur(2px);
+            border-radius: 15px;
+        }
+
+        /* Itens Quadrados com Design Moderno */
+        .container-servicos {
+            padding: 80px 20px;
+            max-width: 500px; 
+            margin: 0 auto;
+        }
+
+        .box {
+            background: var(--white);
+            aspect-ratio: 1 / 1;
+            margin-bottom: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+            border: 1px solid rgba(0,0,0,0.03);
+            text-align: center;
+            padding: 40px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .box h2 {
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+            color: var(--secondary);
+            font-weight: 700;
+        }
+
+        .box p {
+            margin-bottom: 30px;
+            font-size: 1.05rem;
+            color: var(--text-light);
+            max-width: 80%;
+        }
+
+        /* Botões Estilizados */
+        .btn-whatsapp {
+            background-color: var(--success);
+            color: white;
+            text-decoration: none;
+            padding: 16px 35px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1eb954;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        /* Botão Flutuante */
+        .whatsapp-float {
+            position: fixed;
+            width: 65px;
+            height: 65px;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--success);
+            color: #FFF;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        /* Fale Conosco */
+        .fale-conosco {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #0056b3 0%, #003975 100%);
+            color: white;
+        }
+
+        .btn-especialista {
+            background-color: var(--white);
+            color: var(--primary);
+            text-decoration: none;
+            padding: 20px 50px;
+            border-radius: 12px;
+            font-weight: 700;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-especialista:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        /* Banners de Meio e Final */
+        .banner-meio, .banner-final {
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Efeito Parallax suave */
+        }
+
+        .banner-meio { background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1350&q=80'); }
+        .banner-final { background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://graceful-white-xyz7r3xlts.edgeone.app/img.png.jpg'); }
+
+        /* Seções de Texto */
+        .sobre-nos, .quem-somos { padding: 90px 20px; text-align: center; max-width: 900px; margin: 0 auto; }
+        .sobre-nos h2, .quem-somos h2 { font-size: 2.4rem; color: var(--secondary); margin-bottom: 20px; }
+        
+        /* Estatísticas */
+        .estatisticas { background-color: #f4f7f6; padding: 100px 20px; text-align: center; }
+        .stat-item { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.03); }
+        .stat-item h4 { font-size: 2.6rem; color: var(--primary); margin: 10px 0; font-weight: 800; }
+
+        footer {
+            background: var(--secondary);
+            color: rgba(255,255,255,0.8);
+            text-align: center;
+            padding: 60px 20px;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 600px) {
+            .box { aspect-ratio: auto; padding: 50px 20px; }
+            .banner-meio, .banner-final { background-attachment: scroll; height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="https://wa.me/5500000000000" class="whatsapp-float" target="_blank">
+        <svg style="width:35px;height:35px" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42 1.56 1.56 2.41 3.63 2.41 5.82 0 4.54-3.7 8.23-8.24 8.23-1.57 0-3.09-.45-4.4-1.29l-.32-.2-3.06.81.82-2.98-.22-.35A8.194 8.194 0 0 1 3.71 11.9c0-4.53 3.7-8.23 8.24-8.23m-3.53 4.75c-.19 0-.52.07-.79.37-.27.3-.85.85-.85 2.06 0 1.21.88 2.39 1 2.56.12.17 1.74 2.64 4.21 3.71.58.26 1.04.41 1.4.52.59.19 1.13.16 1.56.1.47-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.17-.48-.3s-1.46-.72-1.69-.81c-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.98-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.03-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.3.37-.45.12-.15.17-.25.25-.42.08-.17.04-.32-.02-.45-.06-.13-.56-1.35-.77-1.84-.2-.48-.4-.41-.56-.42-.14 0-.3-.01-.47-.01Z" /></svg>
+    </a>
+
+    <section class="banner-topo">
+        <h1>Veja as Condições Especiais que Temos para você ficar em dia!</h1>
+    </section>
+
+    <main class="container-servicos">
+        <div class="box">
+            <h2>Regularize seus débitos</h2>
+            <p>Negocie as Parcelas em Atraso com Redução de Juros e Multa</p>
+            <a href="https://wa.me/5500000000000" class="btn-whatsapp" target="_blank">Negociar já</a>
+        </div>
+
+        <div class="box">
+            <h2>Quitar contrato</h2>
+            <p>Ofertas Exclusivas para Liquidação Antecipada</p>
+            <a href="https://wa.me/5500000000000" class="btn-whatsapp" target="_blank">Quitar Contrato</a>
+        </div>
+
+        <div class="box">
+            <h2>2ª via de boleto</h2>
+            <p>Solicite sua 2° Via Atualizada rapidamente</p>
+            <a href="https://wa.me/5500000000000" class="btn-whatsapp" target="_blank">Solicitar 2° Via</a>
+        </div>
+    </main>
+
+    <section class="fale-conosco">
+        <h2>Fale Conosco</h2>
+        <p>Atendimento 100% online. Faça uma análise gratuita com um especialista.</p>
+        <a href="https://wa.me/5500000000000" class="btn-especialista">Falar com Especialista</a>
+    </section>
+
+    <section class="banner-meio"></section>
+
+    <section class="sobre-nos">
+        <h2>Sobre Nós</h2>
+        <h3 style="color: var(--primary);">Bem-Vindo ao nosso Atendimento!</h3>
+        <p>Somos parceiros das principais instituições financeiras do Brasil e agilizamos seu Atendimento Online com foco em resultados.</p>
+    </section>
+
+    <section class="estatisticas">
+        <h2>Atendimento Simplificado</h2>
+        <p style="margin-bottom: 40px; color: var(--text-light);">Profissionais especializados prontos para garantir o melhor negócio.</p>
+        <div class="estatisticas-grid">
+            <div class="stat-item"><p>Contratos Renegociados</p><h4>+ de 299.423</h4></div>
+            <div class="stat-item"><p>Contratos Quitados</p><h4>+ de 150.523</h4></div>
+            <div class="stat-item"><p>Veículos Recuperados</p><h4>+ de 80.214</h4></div>
+        </div>
+    </section>
+
+    <section class="quem-somos">
+        <div class="quem-somos-content">
+            <h2>Quem Somos</h2>
+            <p>Somos uma empresa que entende as suas necessidades financeiras. Se você tem um financiamento, consórcio ou crédito, facilitamos seu dia a dia com soluções práticas.</p>
+            <p>Nosso compromisso é transparência total e colocar você novamente no controle da sua vida financeira.</p>
+        </div>
+    </section>
+
+    <section class="banner-final"></section>
+
+    <footer>
+        <p><strong>Atendimento Online Especializado &copy; 2026</strong></p>
+        <p style="opacity: 0.6; font-size: 0.8rem; margin-top: 10px;">Parceiro Oficial das Principais Instituições Financeiras do Brasil. Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>
